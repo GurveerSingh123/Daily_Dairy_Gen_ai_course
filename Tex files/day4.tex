@@ -1,0 +1,56 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 27 June 2026}}\\[4pt]
+    {\large Day 4 \quad $|$ \quad Saturday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Introduction to Python
+    \item Features of Python
+    \item Variables and data types
+    \item Type checking and type conversion
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Why Python}
+Python is a high-level, interpreted, dynamically typed language with simple syntax. It is the number one language for AI and ML because of libraries such as NumPy, Pandas, TensorFlow, PyTorch and LangChain.
+
+\subsection*{Variables and types}
+A variable needs no declaration; the type comes from the value. The basic types are \texttt{str}, \texttt{int}, \texttt{float}, \texttt{bool} and \texttt{NoneType}. The function \texttt{type()} shows the type and \texttt{str()}, \texttt{int()} and \texttt{float()} convert between types; \texttt{int(9.1)} truncates to 9.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+name = 'Alice'        # str
+age = 25              # int
+gpa = 9.1             # float
+is_student = True     # bool
+nothing = None        # NoneType
+
+print(type(name))     # <class 'str'>
+print(type(age))      # <class 'int'>
+
+age_str = str(age)    # '25'
+gpa_int = int(gpa)    # 9 (decimal part is dropped)
+print(age_str, gpa_int)
+\end{lstlisting}
+
+\section*{Summary}
+Python's dynamic typing and readable syntax make it the main language of AI. Variables, the five basic data types and type conversion were practised in the editor.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

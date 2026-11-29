@@ -1,0 +1,54 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 13 July 2026}}\\[4pt]
+    {\large Day 17 \quad $|$ \quad Monday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Basics of Transformers
+    \item Self-attention and multi-head attention
+    \item Tokenizer, embedding layer, feed-forward network, layer normalisation
+    \item Encoder-only, decoder-only and encoder-decoder models
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Transformers}
+Introduced in 2017 in the paper \texttt{Attention Is All You Need}, Transformers are the architecture behind all modern LLMs. Self-attention weighs the importance of each word relative to every other word, so the model captures long-range dependencies. Multi-head attention runs several attention patterns in parallel.
+
+\subsection*{Encoder and decoder}
+Encoder-only models (BERT, RoBERTa) suit classification, NER and question answering. Decoder-only models (GPT-4, LLaMA, Claude) suit text generation, chatbots and code. Encoder-decoder models (T5, BART) suit translation and summarisation.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+import numpy as np
+
+def softmax(x):
+    e = np.exp(x - np.max(x))
+    return e / e.sum()
+
+# Toy attention scores of one word towards four words
+scores = np.array([2.0, 1.0, 0.1, 0.5])
+weights = softmax(scores)
+print(weights.round(3), weights.sum())   # weights add up to 1
+\end{lstlisting}
+
+\section*{Summary}
+Self-attention is the core idea of Transformers. The two papers named on this day, \texttt{Attention Is All You Need} and \texttt{BERT}, are the same two papers later used as the sample documents of the final RAG project.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

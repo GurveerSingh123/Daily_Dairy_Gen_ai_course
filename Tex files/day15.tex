@@ -1,0 +1,58 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 10 July 2026}}\\[4pt]
+    {\large Day 15 \quad $|$ \quad Friday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Prompt engineering basics
+    \item Clear, specific and contextual prompts
+    \item Bad prompt versus good prompt
+    \item System prompt versus user prompt
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Good prompts}
+A prompt is the input given to an LLM, and its quality largely decides the quality of the answer. A good prompt is clear (states exactly what is wanted), specific (details, constraints, format) and contextual (gives the background the model needs).
+
+\subsection*{System and user prompts}
+The system prompt defines the behaviour or persona of the model; the user prompt is the actual question. Both are sent as messages with different roles.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+# Bad prompt
+bad = 'Tell me about Python'
+
+# Good prompt
+good = ("Explain Python's list comprehension to a beginner. "
+        "Use a simple example comparing it to a regular for-loop. "
+        "Keep the explanation under 100 words.")
+
+messages = [
+    {'role': 'system',
+     'content': 'You are a helpful Python tutor. Explain simply with code.'},
+    {'role': 'user', 'content': good},
+]
+print(messages)
+\end{lstlisting}
+
+\section*{Summary}
+The same model gives very different answers to a vague and a precise prompt. Writing clear, specific, contextual prompts and separating system from user messages were practised.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

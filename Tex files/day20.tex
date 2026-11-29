@@ -1,0 +1,59 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 16 July 2026}}\\[4pt]
+    {\large Day 20 \quad $|$ \quad Thursday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Prompt optimisation techniques
+    \item Be specific, set output format, constrain length
+    \item Negative prompting and delimiters
+    \item Iterative refinement
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Techniques}
+Be specific about what is wanted; set the output format (for example JSON only); constrain the length; use negative instructions to avoid unwanted content; use delimiters such as triple quotes or XML tags for multi-part prompts; and refine the output iteratively by feeding it back with an instruction to improve it.
+
+\subsection*{Combined prompt}
+A strong prompt combines a role, a task, requirements and an output format, as in the example below.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+prompt = '''
+You are a senior data scientist.
+Task: Explain the difference between overfitting and underfitting.
+Requirements:
+- Use a simple real-world analogy
+- Include one python code example
+- Keep total response under 250 words
+- Do NOT use phrases like 'In conclusion'
+Format your response as:
+ANALOGY: ...
+EXPLANATION: ...
+CODE: ...
+FIX: ...
+'''
+print(prompt)
+\end{lstlisting}
+
+\section*{Summary}
+Prompt engineering is a set of repeatable techniques rather than guesswork. This day completed Module 5 and was followed by a revision test on Modules 1 to 5.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

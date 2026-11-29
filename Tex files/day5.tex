@@ -1,0 +1,60 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 29 June 2026}}\\[4pt]
+    {\large Day 5 \quad $|$ \quad Monday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Operators in Python
+    \item Arithmetic, comparison and logical operators
+    \item Assignment, membership and identity operators
+    \item if, elif and else statements
+    \item Ternary expression
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Operators}
+Arithmetic: \texttt{+ - * / // \% **}. Comparison: \texttt{== != > < >= <=}. Logical: \texttt{and or not}. Assignment: \texttt{= += -= *= /=}. Membership: \texttt{in}, \texttt{not in}. Identity: \texttt{is}, \texttt{is not}.
+
+\subsection*{Conditional statements}
+\texttt{if}, \texttt{elif} and \texttt{else} choose which block runs. Python checks the conditions from top to bottom and runs the first one that is true. A ternary expression writes a simple if-else in one line.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+print(10 // 3, 2 ** 3)         # 3 8
+print('a' in 'apple')          # True
+
+score = 75
+if score >= 90:
+    print('Grade: A')
+elif score >= 75:
+    print('Grade: B')          # this prints
+elif score >= 60:
+    print('Grade: C')
+else:
+    print('Grade: F')
+
+result = 'Pass' if score >= 40 else 'Fail'
+print(result)                  # Pass
+\end{lstlisting}
+
+\section*{Summary}
+Operators and conditional statements give a program the ability to decide. Floor division, the power operator and the ternary expression were the new items of the day.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

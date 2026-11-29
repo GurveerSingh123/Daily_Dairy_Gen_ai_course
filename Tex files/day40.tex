@@ -1,0 +1,53 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 8 August 2026}}\\[4pt]
+    {\large Day 40 \quad $|$ \quad Saturday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Final presentation preparation
+    \item Problem statement, demo, architecture, challenges, future improvements
+    \item Report writing and review of the whole training
+    \item Training completion
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Presentation}
+The final presentation covers the problem statement, a live demo with backup screenshots, the architecture, the challenges and the future improvements. The challenges were the change of embedding provider, keeping metadata through the pipeline, and the limits of filtering after a candidate search.
+
+\subsection*{Review}
+The 45-day curriculum was revised module by module: AI basics, Python, APIs, core Generative AI concepts, prompt engineering, AI tools, LangChain and RAG, and the final project. The training report was drafted in the department format.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+future_improvements = [
+    'Per-paper FAISS indexes or a larger fetch_k for exact filtering',
+    'Hybrid search: BM25 + vector ranking',
+    'Cross-encoder re-ranking of retrieved chunks',
+    'PDF upload from the interface; title from file metadata',
+    'Small labelled test set to measure retrieval accuracy',
+]
+for item in future_improvements:
+    print('-', item)
+\end{lstlisting}
+
+\section*{Summary}
+The training ended with the presentation of the Multi-PDF RAG system and the submission of the report. Great projects solve real problems and are explained clearly.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

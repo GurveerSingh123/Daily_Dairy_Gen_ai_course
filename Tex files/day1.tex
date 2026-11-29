@@ -1,0 +1,56 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 24 June 2026}}\\[4pt]
+    {\large Day 1 \quad $|$ \quad Wednesday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Orientation and introduction to the 45-day Generative AI programme at Ansh Infotech
+    \item What is Artificial Intelligence?
+    \item Narrow AI, General AI and Super AI
+    \item Machine Learning versus Deep Learning
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{What is Artificial Intelligence?}
+Artificial Intelligence (AI) is the simulation of human intelligence by machines, especially computer systems. It lets machines perform tasks that normally need human intelligence, such as reasoning, learning, problem solving, perception and understanding language.
+
+\subsection*{Categories of AI}
+Narrow (weak) AI is built for one task, for example Siri, chess engines and spam filters. General (strong) AI is hypothetical AI with human-level ability in any domain. Super AI is theoretical AI that would surpass humans in every respect. Everything in use today is narrow AI.
+
+\subsection*{Machine Learning versus Deep Learning}
+Machine learning (ML) algorithms learn from data and need manual feature engineering; examples are decision trees, SVM and KNN. Deep learning (DL) is a subset of ML that uses neural networks, extracts features automatically, needs large datasets and a GPU, and is often a black box; examples are CNNs, RNNs and Transformers.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+# A tiny rule-based 'narrow AI': a spam filter
+spam_words = ['lottery', 'free money', 'winner']
+
+def is_spam(message):
+    text = message.lower()
+    return any(word in text for word in spam_words)
+
+print(is_spam('You are a lottery winner'))   # True
+print(is_spam('Meeting at 5 pm'))            # False
+\end{lstlisting}
+
+\section*{Summary}
+The first day set the vocabulary for the whole training: AI, its three categories, and the relationship between machine learning and deep learning. The key point is that today's systems are narrow AI, each built for a specific task.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

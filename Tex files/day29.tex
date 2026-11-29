@@ -1,0 +1,66 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 27 July 2026}}\\[4pt]
+    {\large Day 29 \quad $|$ \quad Monday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Tools and basic agents
+    \item The @tool decorator
+    \item ReAct agents: reason and act
+    \item AgentExecutor
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Tools}
+A tool is a Python function the model may call, defined with the \texttt{@tool} decorator and a docstring that tells the model what it does.
+
+\subsection*{Agents}
+A ReAct agent alternates between reasoning about what to do and acting by calling a tool, then uses the tool output to continue. \texttt{AgentExecutor} runs this loop. The \texttt{calculate} example uses \texttt{eval}, which is acceptable only in a demo and must not be used on untrusted input.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+from langchain.agents import AgentExecutor, create_react_agent
+from langchain.tools import tool
+from langchain_groq import ChatGroq
+from langchain import hub
+
+llm = ChatGroq(model='llama3-8b-8192')
+
+@tool
+def get_weather(city: str) -> str:
+    '''Get the current weather for a city.'''
+    return f'The weather in {city} is 28 degrees Celsius and sunny.'
+
+@tool
+def calculate(expression: str) -> str:
+    '''Evaluate a mathematical expression.'''
+    return str(eval(expression))        # demo only
+
+tools = [get_weather, calculate]
+prompt = hub.pull('hwchase17/react')
+agent = create_react_agent(llm, tools, prompt)
+executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
+print(executor.invoke({'input': 'Weather in Delhi and what is 15 * 24?'})['output'])
+\end{lstlisting}
+
+\section*{Summary}
+Agents let a model decide which tool to use. The day also highlighted the security risk of giving a model powerful tools such as \texttt{eval}.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

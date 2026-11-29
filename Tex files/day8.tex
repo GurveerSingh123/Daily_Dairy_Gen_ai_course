@@ -1,0 +1,63 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 2 July 2026}}\\[4pt]
+    {\large Day 8 \quad $|$ \quad Thursday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Lists and list methods
+    \item List comprehension
+    \item Dictionaries
+    \item JSON handling with json.dumps() and json.loads()
+    \item Reading and writing JSON files
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Lists and dictionaries}
+A list is an ordered, mutable collection with methods such as \texttt{append}, \texttt{insert} and \texttt{remove}, and slicing like \texttt{nums[1:4]}. A list comprehension builds a new list in one line. A dictionary stores key-value pairs; \texttt{get()} reads a key safely with a default.
+
+\subsection*{JSON}
+JSON is the data format of almost every AI API. \texttt{json.dumps()} turns a Python dictionary into a JSON string and \texttt{json.loads()} turns a JSON string back into a dictionary. \texttt{json.dump()} and \texttt{json.load()} write and read JSON files.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+import json
+
+nums = [1, 2, 3, 4, 5]
+nums.append(6)
+squares = [x**2 for x in range(5)]      # [0, 1, 4, 9, 16]
+
+student = {'name': 'Alice', 'age': 20, 'gpa': 9.2}
+print(student.get('phone', 'N/A'))      # N/A
+
+data = {'name': 'Alice', 'score': 95}
+json_str = json.dumps(data, indent=2)
+parsed = json.loads('{"city": "Delhi", "pop": 30000000}')
+print(parsed['city'])                   # Delhi
+
+with open('data.json', 'w') as f:
+    json.dump(data, f, indent=2)
+with open('data.json', 'r') as f:
+    loaded = json.load(f)
+\end{lstlisting}
+
+\section*{Summary}
+Lists, dictionaries and JSON are the data structures used for the rest of the training. Mastering \texttt{json.dumps()} and \texttt{json.loads()} is essential because AI APIs send and receive JSON.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

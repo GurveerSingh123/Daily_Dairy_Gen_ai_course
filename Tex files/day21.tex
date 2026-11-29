@@ -1,0 +1,57 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 17 July 2026}}\\[4pt]
+    {\large Day 21 \quad $|$ \quad Friday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Working with AI APIs: OpenAI and Groq
+    \item Groq free tier
+    \item Writing a reusable ask() function
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{OpenAI and Groq}
+Both services expose a chat-completion API. Groq runs open-weight models on fast inference hardware and has a free tier, which is why it was chosen for the project work. Because Groq is OpenAI-compatible, the same client code works with a different base URL and key.
+
+\subsection*{Reusable function}
+A small function that takes a question and returns the reply text hides the API details and is reused in every later exercise.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+# pip install openai groq
+import os
+from groq import Groq
+
+groq_client = Groq(api_key=os.environ['GROQ_API_KEY'])
+
+def ask_groq(question):
+    resp = groq_client.chat.completions.create(
+        model='llama3-8b-8192',
+        messages=[{'role': 'user', 'content': question}],
+    )
+    return resp.choices[0].message.content
+
+print(ask_groq('What is LangChain?'))
+\end{lstlisting}
+
+\section*{Summary}
+A Groq account and key were created and a first question was answered. The key was stored in \texttt{.env} and not in the code.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 11 July 2026}}\\[4pt]
+    {\large Day 16 \quad $|$ \quad Saturday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item LLM parameters
+    \item temperature and top\_p
+    \item max\_tokens
+    \item frequency\_penalty and presence\_penalty
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Randomness and length}
+\texttt{temperature} (0.0 to 2.0) controls randomness: low values such as 0.2 give focused, near-deterministic answers and high values such as 1.5 give creative ones. \texttt{top\_p} is nucleus sampling and should be used instead of, not together with, temperature. \texttt{max\_tokens} limits the length of the reply.
+
+\subsection*{Repetition}
+\texttt{frequency\_penalty} reduces repeated words and \texttt{presence\_penalty} encourages new topics. For factual tasks such as question answering over documents, temperature 0 is the right choice.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+response = client.chat.completions.create(
+    model='gpt-3.5-turbo',
+    messages=[{'role': 'user',
+               'content': 'Write a creative story opening.'}],
+    temperature=0.9,        # creative
+    max_tokens=200,
+    top_p=0.95,
+    frequency_penalty=0.3,
+)
+print(response.choices[0].message.content)
+\end{lstlisting}
+
+\section*{Summary}
+Parameters let the same model behave creatively or conservatively. Rule from the day: low temperature for facts and extraction, higher temperature for creative writing.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

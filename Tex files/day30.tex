@@ -1,0 +1,54 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 28 July 2026}}\\[4pt]
+    {\large Day 30 \quad $|$ \quad Tuesday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Introduction to RAG (Retrieval-Augmented Generation)
+    \item The six steps of RAG
+    \item Why RAG reduces hallucination
+    \item Where metadata will matter
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{RAG}
+RAG combines information retrieval with text generation. Instead of relying only on training data, which has a cut-off date, the system fetches relevant documents and gives them to the LLM as context. This gives up-to-date, grounded, less hallucinated answers.
+
+\subsection*{The six steps}
+(1) The user asks a question. (2) The question is embedded as a vector. (3) A vector search finds similar documents. (4) The top-k chunks are retrieved. (5) The chunks are added to the prompt. (6) The LLM answers using the retrieved context.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+rag_steps = [
+    '1. User query',
+    '2. Embed the query',
+    '3. Vector search in the vector database',
+    '4. Retrieve top-k chunks',
+    '5. Augment the prompt with the chunks',
+    '6. LLM generates the answer',
+]
+for step in rag_steps:
+    print(step)
+\end{lstlisting}
+
+\section*{Summary}
+RAG was understood as retrieval plus generation. It was noted that a vector search compares vectors only, a point that later motivates tagging chunks with document metadata in the project.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

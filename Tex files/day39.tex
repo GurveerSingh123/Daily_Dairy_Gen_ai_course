@@ -1,0 +1,59 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 7 August 2026}}\\[4pt]
+    {\large Day 39 \quad $|$ \quad Friday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Debugging and improving AI applications
+    \item Code, API and prompt-level errors
+    \item Rate limits and exponential backoff
+    \item Deployment options
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Debugging}
+AI applications need ordinary debugging and prompt debugging. Code errors are handled with try/except and prints; API errors by status code (401 authentication, 429 rate limit, 500 server error); bad output by refining the prompt or temperature; slow responses by faster models or lower \texttt{max\_tokens}; hallucinations by RAG.
+
+\subsection*{Deployment}
+Streamlit Community Cloud, Hugging Face Spaces, Render and Railway have free tiers, and Docker on a VPS suits production. For the project, the application stays on the local host; the \texttt{.env} file and the index folder must not be committed.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+import time
+
+def safe_llm_call(chain, input_data, retries=3):
+    for attempt in range(retries):
+        try:
+            return chain.invoke(input_data)
+        except Exception as e:
+            if '429' in str(e):                  # rate limit
+                wait = 2 ** attempt              # exponential backoff
+                print(f'Rate limited. Waiting {wait}s...')
+                time.sleep(wait)
+            else:
+                print(f'Error: {e}')
+                raise
+    return None
+\end{lstlisting}
+
+\section*{Summary}
+The project was reviewed for errors and the retry pattern for rate limits was added to the notes. A \texttt{.gitignore} for \texttt{.env} and the index folder was checked before pushing the project to GitHub.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

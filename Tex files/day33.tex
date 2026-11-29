@@ -1,0 +1,50 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 31 July 2026}}\\[4pt]
+    {\large Day 33 \quad $|$ \quad Friday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Revision of Modules 1 to 7
+    \item Written and practical test on Python, APIs, prompt engineering and LangChain
+    \item Doubt clearing session
+    \item Mini-assignment: question answering over a PDF of choice
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Revision}
+The first seven modules were revised: AI and Generative AI basics, Python, APIs and JSON, LLM core concepts, prompt engineering, AI tools (Groq, n8n, Hugging Face) and LangChain with RAG basics. A test with Python coding questions, API questions and prompt-writing tasks was attempted.
+
+\subsection*{Mini-assignment}
+As preparation for the final project, the document Q\&A pipeline of Day 31 was re-run on a different PDF, changing the chunk size and the number of retrieved chunks k and noting how the answers changed. Smaller chunks gave more precise but shorter context; larger k gave fuller answers with more noise.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+# Experiment: how chunk size and k change the retrieved context
+for chunk_size in (300, 500, 1000):
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=chunk_size, chunk_overlap=chunk_size // 10)
+    chunks = splitter.split_documents(documents)
+    print(chunk_size, '->', len(chunks), 'chunks')
+\end{lstlisting}
+
+\section*{Summary}
+Revision and the test confirmed the readiness for the final project. The experiment on chunk size and k showed that retrieval settings must be chosen by testing, not by default.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

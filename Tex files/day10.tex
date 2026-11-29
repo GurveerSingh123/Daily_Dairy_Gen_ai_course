@@ -1,0 +1,57 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 4 July 2026}}\\[4pt]
+    {\large Day 10 \quad $|$ \quad Saturday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item The requests library
+    \item GET request
+    \item POST request with a JSON body
+    \item Reading status codes and response.json()
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{GET and POST}
+\texttt{requests.get(url)} fetches data and \texttt{requests.post(url, json=payload)} sends data. In both cases \texttt{response.status\_code} shows the outcome and \texttt{response.json()} converts the body into a Python dictionary.
+
+\subsection*{Practice}
+A public test API (jsonplaceholder) was used to read a post with GET and to create a post with POST, which returns status 201.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+import requests
+
+url = 'https://jsonplaceholder.typicode.com/posts/1'
+response = requests.get(url)
+print(response.status_code)             # 200 = success
+data = response.json()
+print(data['title'])
+
+url = 'https://jsonplaceholder.typicode.com/posts'
+payload = {'title': 'My Post', 'body': 'Hello World', 'userId': 1}
+response = requests.post(url, json=payload)
+print(response.status_code)             # 201 = created
+print(response.json())
+\end{lstlisting}
+
+\section*{Summary}
+The \texttt{requests} library is how Python talks to web APIs. Checking the status code before reading the body became a standing habit from this day.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

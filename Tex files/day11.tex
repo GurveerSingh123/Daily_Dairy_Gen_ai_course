@@ -1,0 +1,57 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 6 July 2026}}\\[4pt]
+    {\large Day 11 \quad $|$ \quad Monday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item API authentication
+    \item API key, bearer token and basic auth
+    \item Environment variables and the .env file
+    \item Never hard-coding secrets
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Authentication}
+Most AI APIs need authentication to track usage and prevent abuse. An API key is a secret token passed in a header; a bearer token is sent as \texttt{Authorization: Bearer <token>}; basic auth sends a base64-encoded username and password and is now less common.
+
+\subsection*{Keeping keys safe}
+A key must never be written into code or pushed to GitHub. It is stored in an environment variable or in a \texttt{.env} file that is listed in \texttt{.gitignore}, and read with \texttt{os.environ.get()} or python-dotenv.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+import os
+import requests
+from dotenv import load_dotenv
+
+load_dotenv()                            # reads the .env file
+api_key = os.environ.get('OPENAI_API_KEY')
+
+headers = {
+    'Authorization': f'Bearer {api_key}',
+    'Content-Type': 'application/json',
+}
+response = requests.get('https://api.example.com/data', headers=headers)
+print(response.status_code)
+\end{lstlisting}
+
+\section*{Summary}
+Authentication and secret handling were covered. The rule noted in the diary: keys live in \texttt{.env}, \texttt{.env} is in \texttt{.gitignore}, and nothing secret is ever typed into a notebook cell or committed.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

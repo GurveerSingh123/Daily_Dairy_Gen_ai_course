@@ -1,0 +1,68 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 6 August 2026}}\\[4pt]
+    {\large Day 38 \quad $|$ \quad Thursday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Project: Streamlit web interface
+    \item Sidebar status of API keys
+    \item Build / rebuild index button
+    \item Question box, paper filter and number-of-chunks slider
+    \item Showing answer and retrieved sources
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Interface}
+A Streamlit page was built as a thin layer over the same functions. The sidebar shows whether \texttt{COHERE\_API\_KEY} and \texttt{GROQ\_API\_KEY} were found, the state of the index and a build button. The main panel has the question box, a multi-select of papers and a slider for k (2 to 10).
+
+\subsection*{Answer and sources}
+The answer is displayed first and each retrieved chunk is shown in an expandable panel labelled with its title and page. API keys are read only from \texttt{.env}, never typed into the page.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+import streamlit as st
+
+st.set_page_config(page_title="Multi-PDF RAG", layout="wide")
+st.title("Multi-PDF RAG")
+
+col1, col2 = st.columns([2, 1])
+with col2:
+    selected = st.multiselect("Restrict search to specific paper(s)",
+                              options=all_titles, default=[])
+    k = st.slider("Number of chunks to retrieve", 2, 10, 4)
+with col1:
+    question = st.text_area("Your question", height=100)
+    ask = st.button("Ask", type="primary")
+
+if ask and question.strip():
+    retriever = get_retriever(load_vectorstore(),
+                              titles=selected or None, k=k)
+    retrieved = retriever.invoke(question)
+    answer = build_chain(retriever).invoke(question)
+    st.markdown("### Answer"); st.write(answer)
+    for d in retrieved:
+        with st.expander(f"{d.metadata['title']} - page {d.metadata['page']}"):
+            st.write(d.page_content)
+\end{lstlisting}
+
+\section*{Summary}
+The web interface was completed and run with \texttt{streamlit run app.py} on the local host. Screenshots of the working application were taken for the report.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

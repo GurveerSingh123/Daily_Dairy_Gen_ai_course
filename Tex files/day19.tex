@@ -1,0 +1,55 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 15 July 2026}}\\[4pt]
+    {\large Day 19 \quad $|$ \quad Wednesday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Chain-of-Thought (CoT) prompting
+    \item Step-by-step reasoning
+    \item Role-based prompting and system personas
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Chain-of-Thought}
+Asking the model to reason step by step before answering, for example with the phrase \texttt{Let's think step by step}, improves accuracy on mathematics, logic and multi-step problems.
+
+\subsection*{Role-based prompting}
+Assigning a role such as an expert Python developer or a patient maths teacher in the system prompt gives focused, expert-style answers and a consistent tone.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+cot_prompt = '''
+If a train travels 120 km in 2 hours, how long to travel 300 km?
+Let's solve this step by step:
+Step 1: Find the speed.
+Step 2: Use speed to find time for 300 km.
+Step 3: Calculate the final answer.
+'''
+# Expected reasoning: speed = 120/2 = 60 km/h; time = 300/60 = 5 hours
+
+system = '''You are an expert Python developer with 10 years of experience.
+Always explain your code and suggest best practices.
+If a question is unclear, ask for clarification before answering.'''
+\end{lstlisting}
+
+\section*{Summary}
+Reasoning steps and roles both improve output quality at no cost. A rule for later projects: tasks with several steps should be asked with an explicit step-by-step instruction.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

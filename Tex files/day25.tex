@@ -1,0 +1,57 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 22 July 2026}}\\[4pt]
+    {\large Day 25 \quad $|$ \quad Wednesday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Introduction to Hugging Face
+    \item The pipeline() API
+    \item Sentiment analysis and text generation
+    \item Zero-shot classification
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Hugging Face}
+Hugging Face hosts thousands of open models and the \texttt{transformers} library. The \texttt{pipeline()} function loads a model for a task in a single line.
+
+\subsection*{Tasks tried}
+Sentiment analysis with the default model, text generation with \texttt{gpt2}, and zero-shot classification with \texttt{facebook/bart-large-mnli}, which assigns one of several candidate labels without any task-specific training.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+# pip install transformers torch
+from transformers import pipeline
+
+classifier = pipeline('sentiment-analysis')
+print(classifier('I love learning about AI!'))
+
+generator = pipeline('text-generation', model='gpt2')
+print(generator('Python is great because', max_length=50)[0]['generated_text'])
+
+zs = pipeline('zero-shot-classification', model='facebook/bart-large-mnli')
+result = zs('The stock market crashed today',
+            candidate_labels=['finance', 'sports', 'technology'])
+print(result['labels'][0])              # finance
+\end{lstlisting}
+
+\section*{Summary}
+Module 6 ended with local open models as an alternative to hosted APIs. Hugging Face is also the source of the embedding and base models used by many RAG systems.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

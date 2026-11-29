@@ -1,0 +1,67 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 5 August 2026}}\\[4pt]
+    {\large Day 37 \quad $|$ \quad Wednesday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Project: metadata-filtered retriever
+    \item Filter as a callable on metadata
+    \item One title or a list of titles
+    \item Answer chain with source attribution using Groq
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Filtering}
+FAISS cannot index metadata, so the retriever passes a Python callable as \texttt{filter} and chunks whose title is not allowed are removed from the candidates. A single title given as a string is converted to a one-item list.
+
+\subsection*{Answer chain}
+The retrieved chunks are formatted with a label \texttt{[Title, p. N]}, joined, and inserted into a prompt that says to use only the excerpts, to say plainly if the answer is absent, and to cite each fact as (Title, p. N). The chain is \texttt{\{context, question\} | prompt | llm | parser}, with temperature 0 and the Groq endpoint set as the base URL of the OpenAI-compatible client.
+
+\subsection*{Observation}
+LangChain's FAISS wrapper first fetches a limited number of candidates and then applies the filter, so a filter on a paper with few similar chunks can return fewer than k chunks. This was noted as a limitation.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+def get_retriever(vectorstore, titles=None, k=4):
+    search_kwargs = {"k": k}
+    if titles:
+        if isinstance(titles, str):
+            titles = [titles]
+        search_kwargs["filter"] = lambda m: m.get("title") in titles
+    return vectorstore.as_retriever(search_kwargs=search_kwargs)
+
+def format_docs(docs):
+    blocks = []
+    for d in docs:
+        label = f"[{d.metadata.get('title','Unknown')}, p. {d.metadata.get('page','?')}]"
+        blocks.append(f"{label}\n{d.page_content}")
+    return "\n\n---\n\n".join(blocks)
+
+chain = (
+    {"context": retriever | format_docs, "question": RunnablePassthrough()}
+    | prompt | llm | StrOutputParser()
+)
+print(chain.invoke("How do BERT and the Transformer differ in how they use attention?"))
+\end{lstlisting}
+
+\section*{Summary}
+Filtering and attribution were implemented and tested with the four test questions. The chain answered with citations such as (BERT, p. 2), which could be checked against the retrieved chunks.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

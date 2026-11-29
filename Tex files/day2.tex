@@ -1,0 +1,55 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 25 June 2026}}\\[4pt]
+    {\large Day 2 \quad $|$ \quad Thursday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item What is Generative AI?
+    \item GANs and VAEs
+    \item Transformers and diffusion models
+    \item Difference between traditional AI and Generative AI
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{What is Generative AI?}
+Generative AI refers to systems that create new content such as text, images, audio, video or code by learning patterns from training data. Traditional AI classifies or predicts; Generative AI produces novel output.
+
+\subsection*{Key technologies}
+GANs (Generative Adversarial Networks) pair a generator with a discriminator that compete to produce realistic images. VAEs (Variational Autoencoders) encode data into a compressed space and decode it to create new samples. Transformers are the attention-based architecture behind LLMs such as GPT-4, Claude and Gemini. Diffusion models create images by gradually removing noise from random noise, as in DALL-E and Stable Diffusion.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+# Traditional AI predicts a label; Generative AI produces new content.
+# Pseudo-code to show the difference in the shape of the output.
+
+def classify(review):          # traditional AI -> one label
+    return 'Positive' if 'good' in review else 'Negative'
+
+def generate(prompt):          # generative AI -> new text
+    return prompt + ' ... (model continues the text)'
+
+print(classify('good phone'))
+print(generate('Once upon a time'))
+\end{lstlisting}
+
+\section*{Summary}
+Generative AI creates content instead of only labelling it. The four main families are GANs, VAEs, Transformers and diffusion models, and Transformers are the most important for this training because they power LLMs.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

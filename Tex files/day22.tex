@@ -1,0 +1,68 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 18 July 2026}}\\[4pt]
+    {\large Day 22 \quad $|$ \quad Saturday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Building a simple chatbot
+    \item Storing conversation history
+    \item System message and the chat loop
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Chatbot loop}
+A chatbot is a loop that reads user input, appends it to a history list, sends the system message plus the whole history to the model, prints the reply and appends it to the history. Sending the history is what gives the bot memory.
+
+\subsection*{Exit handling}
+The loop ends when the user types quit, exit or bye; empty input is ignored.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+from groq import Groq
+import os
+
+client = Groq(api_key=os.environ['GROQ_API_KEY'])
+
+def chatbot():
+    conversation = []
+    system_msg = {'role': 'system', 'content': 'You are a helpful assistant.'}
+    while True:
+        user_input = input('You: ').strip()
+        if user_input.lower() in ['quit', 'exit', 'bye']:
+            print('Goodbye!')
+            break
+        if not user_input:
+            continue
+        conversation.append({'role': 'user', 'content': user_input})
+        response = client.chat.completions.create(
+            model='llama3-8b-8192',
+            messages=[system_msg] + conversation,
+            max_tokens=500)
+        reply = response.choices[0].message.content
+        conversation.append({'role': 'assistant', 'content': reply})
+        print(f'AI: {reply}')
+
+chatbot()
+\end{lstlisting}
+
+\section*{Summary}
+A working command-line chatbot with memory was built. The important idea is that the model itself is stateless: the program keeps the history and resends it each time.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

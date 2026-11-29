@@ -1,0 +1,57 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 14 July 2026}}\\[4pt]
+    {\large Day 18 \quad $|$ \quad Tuesday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Zero-shot prompting
+    \item Few-shot prompting
+    \item Choosing between zero-shot and few-shot
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Zero-shot}
+The model is asked to do a task with no examples and relies on pre-trained knowledge, for example classifying the sentiment of a sentence. It works for tasks the model has seen often.
+
+\subsection*{Few-shot}
+A few labelled examples are put in the prompt to show the pattern to follow. Few-shot prompting is more reliable for domain-specific tasks and for strict output formats.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+zero_shot = '''
+Classify the sentiment of the following text as Positive, Negative or Neutral.
+Text: 'The product arrived quickly and works perfectly!'
+Sentiment:'''
+
+few_shot = '''
+Classify movie reviews as Positive or Negative.
+Review: 'Absolutely loved it! A masterpiece.'
+Label: Positive
+Review: 'Boring and predictable. Waste of time.'
+Label: Negative
+Review: 'An emotional rollercoaster - truly unforgettable!'
+Label:'''
+print(few_shot)
+\end{lstlisting}
+
+\section*{Summary}
+Examples in the prompt steer the model more strongly than instructions alone. Zero-shot was compared with few-shot on small classification tasks.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

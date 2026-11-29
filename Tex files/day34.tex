@@ -1,0 +1,55 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 1 August 2026}}\\[4pt]
+    {\large Day 34 \quad $|$ \quad Saturday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Project planning
+    \item Problem definition, tech stack, data planning, MVP scope, testing plan
+    \item Choosing the final project
+    \item Architecture of the Multi-PDF RAG system
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Planning}
+Before coding, the project was planned in five phases: problem definition, tech stack, data planning, MVP scope and testing plan. The chosen project was an AI Study Buddy variant: a RAG system that answers questions from several research papers.
+
+\subsection*{Problem and design}
+A single index loses document identity, so questions about one paper return chunks of others and comparisons cannot be traced to a source. The design adds a title to every page, uses it as a filter before ranking and as an attribution label in the prompt. The stack is LangChain, FAISS, Cohere embeddings, a Groq-hosted LLM and Streamlit.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+project_plan = {
+    'problem': 'RAG over several PDFs with filtering and source attribution',
+    'stack': ['LangChain', 'FAISS', 'Cohere embeddings',
+              'Groq LLM', 'Streamlit'],
+    'data': ['Attention Is All You Need', 'BERT'],
+    'mvp': ['load + tag', 'chunk', 'embed + index',
+            'filtered retrieval', 'cited answers', 'web UI'],
+    'tests': ['cross-document', 'filtered', 'comparison', 'ambiguous'],
+}
+for k, v in project_plan.items():
+    print(k, ':', v)
+\end{lstlisting}
+
+\section*{Summary}
+The project plan, architecture and test questions were fixed on this day. The scope was kept small on purpose so that each stage could be built and tested independently.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}

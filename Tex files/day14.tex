@@ -1,0 +1,50 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[T1]{fontenc}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,keepspaces=true}
+\setstretch{1.3}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Daily Report - 9 July 2026}}\\[4pt]
+    {\large Day 14 \quad $|$ \quad Thursday}
+\end{center}
+\vspace{1em}
+
+\section*{Topics Covered}
+\begin{itemize}
+    \item Tokens and tokenisation
+    \item Context window
+    \item Token counts of typical text
+    \item Cost and length trade-offs
+\end{itemize}
+
+\section*{Detailed Explanation}
+
+\subsection*{Tokens}
+Tokens are the units an LLM processes; in English one token is roughly 0.75 words. The model sees a sequence of token IDs, not characters. For example \texttt{Hello World} is about 2 tokens and one page of about 500 words is about 667 tokens.
+
+\subsection*{Context window}
+The context window is the maximum number of tokens the model can see at once: about 128,000 for GPT-4 and about 200,000 for Claude 3. A longer context keeps more information but costs more.
+
+\section*{Example Code}
+\begin{lstlisting}[language=Python]
+def estimate_tokens(text):
+    words = len(text.split())
+    return round(words / 0.75)          # 1 token ~ 0.75 words
+
+page = 'word ' * 500
+print(estimate_tokens(page))            # ~ 667
+\end{lstlisting}
+
+\section*{Summary}
+Tokens, not words, are the real unit of cost and length for an LLM. Estimating the token count of a prompt became a routine check.
+
+\vspace{1.5cm}
+\noindent Student: Gurveer Singh (URN 2302533) \hfill Training: Ansh Infotech, Ludhiana
+
+\end{document}
